@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contributing to Vue 3 - Study Packet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; font-size: 11pt; line-height: 1.6; color: #1a1a1a; max-width: 750px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 18pt; color: #1F4E79; margin: 24px 0 12px; border-bottom: 2px solid #2E75B6; padding-bottom: 4px; }
+  h2 { font-size: 14pt; color: #2E75B6; margin: 20px 0 8px; }
+  h3 { font-size: 12pt; color: #1F4E79; margin: 16px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  th { background: #2E75B6; color: white; padding: 6px 8px; text-align: left; }
+  td { padding: 5px 8px; border: 1px solid #ccc; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8fd; }
+  .callout { background: #D9E2F3; border-left: 4px solid #2E75B6; padding: 10px 14px; margin: 12px 0; border-radius: 2px; }
+  .callout p { margin: 4px 0; }
+  .answer-key { background: #e8f5e9; border-left: 4px solid #388e3c; }
+  .answer-key ol { margin: 6px 0 0 20px; }
+  .answer-key li { margin: 6px 0; font-size: 10pt; }
+  .quiz { margin: 8px 0 8px 20px; }
+  .quiz li { margin: 8px 0; }
+  pre.diagram { background: #f4f4f4; border: 1px solid #ddd; padding: 12px; font-family: Consolas, monospace; font-size: 10pt; margin: 10px 0; white-space: pre; }
+  .flashcards td:first-child { width: 40%; font-size: 10pt; }
+  .flashcards td:last-child { font-size: 10pt; }
+  .title-page { text-align: center; padding: 80px 0 60px; }
+  .main-title { font-size: 26pt; color: #1F4E79; border: none; margin-bottom: 16px; }
+  .subtitle { font-size: 14pt; color: #555; margin: 8px 0; }
+  .method-line { font-size: 11pt; color: #2E75B6; font-style: italic; margin: 12px 0; }
+  .date { font-size: 10pt; color: #888; margin-top: 24px; }
+  .page-break { page-break-after: always; }
+  .principles-list { font-size: 11pt; }
+  .principles-list ol { margin: 8px 0 0 20px; }
+  @media print {
+    body { padding: 0; max-width: 100%; }
+    .page-break { page-break-after: always; }
+    h1 { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="title-page">
+  <h1 class="main-title">Contributing to Vue 3</h1>
+  <p class="subtitle">Tomorrow's Contribution Prep - A Structured Study Packet</p>
+  <p class="method-line">Built with an 8-principle learning method</p>
+  <p class="date">31 May 2026</p>
+</div>
+<div class="page-break"></div>
+
+<h2>How to use this packet</h2>
+<p>This packet prepares you to contribute to the Vue 3 open-source repository on your first day back. It covers the monorepo structure, the reactivity model, the contribution workflow, and the team conventions you need to submit a real pull request.</p>
+<p>Work through Step 1 tonight to build your mental model. Use Step 2 tomorrow morning and in the days that follow to lock in what you have learned. The flashcards and quizzes are designed for quick self-testing - five minutes before you open GitHub is enough.</p>
+
+<div class="callout principles-list">
+  <strong>The 8 Principles</strong>
+  <ol>
+    <li>Map of the system</li>
+    <li>Clear, simple explanations</li>
+    <li>Use different media</li>
+    <li>Short lessons</li>
+    <li>Test yourself</li>
+    <li>Wait to review (spaced repetition)</li>
+    <li>Mix it up (interleaving)</li>
+    <li>Don't stop (overlearning)</li>
+  </ol>
+</div>
+<div class="page-break"></div>
+
+<h1>Step 1 - Understanding</h1>
+<p>Before you can contribute, you need a clear map of what Vue 3 is made of, how its pieces connect, and what the contribution cycle looks like. This step gives you that map.</p>
+<h2>Principle 1 - A Map of the System</h2>
+<p>Vue 3 is a monorepo. Each sub-package has one job. Knowing which package owns what tells you exactly where to look when an issue arrives.</p>
+<h3>Vue 3 Package Map</h3>
+<table><thead><tr><th>Package</th><th>Owns</th><th>Why it matters to contributors</th></tr></thead><tbody><tr><td>reactivity</td><td>ref(), reactive(), computed(), effect()</td><td>Most bug reports touch this layer</td></tr>
+<tr><td>runtime-core</td><td>Component lifecycle, virtual DOM, patch algorithm</td><td>Core rendering logic; vnode.ts and renderer.ts live here</td></tr>
+<tr><td>runtime-dom</td><td>Browser-specific DOM operations</td><td>Handles real DOM patches; platform layer</td></tr>
+<tr><td>compiler-core</td><td>Template parsing and AST transforms</td><td>Turns template strings into render functions</td></tr>
+<tr><td>compiler-sfc</td><td>.vue single-file component handling</td><td>Highest issue volume; good for first PRs</td></tr>
+<tr><td>vue</td><td>Main entry point, full build</td><td>Rarely changed directly; ties everything together</td></tr></tbody></table>
+<h3>Contribution Workflow</h3>
+<table><thead><tr><th>Stage</th><th>Action</th><th>Command or location</th></tr></thead><tbody><tr><td>1. Setup</td><td>Install dependencies and verify toolchain</td><td>pnpm i, pnpm test-unit</td></tr>
+<tr><td>2. Find issue</td><td>Search labels on GitHub</td><td>good first issue, type: bug + p3-minor-bug</td></tr>
+<tr><td>3. Branch</td><td>Create fix branch from main</td><td>git checkout -b fix/issue-12345</td></tr>
+<tr><td>4. Understand</td><td>Read failing test to learn expected behavior</td><td>packages/*/tests/</td></tr>
+<tr><td>5. Fix</td><td>Edit minimal source code</td><td>packages/*/src/*.ts</td></tr>
+<tr><td>6. Verify</td><td>Run tests and TypeScript check</td><td>pnpm test-unit &lt;pkg&gt;, pnpm check</td></tr>
+<tr><td>7. Commit</td><td>Commit with conventional format</td><td>fix(scope): description (fix #12345)</td></tr>
+<tr><td>8. PR</td><td>Open pull request on GitHub</td><td>target main branch, include test</td></tr></tbody></table>
+<div class="callout"><p>compiler-sfc and runtime-core have the most activity - they are your best starting ground.</p><p>Every contribution follows the same eight-stage cycle regardless of the bug.</p></div>
+<h2>Principle 2 - Clear, Simple Explanations</h2>
+<p>Here are the seven ideas you must understand before you open your first issue.</p>
+<h3>What is the Vue 3 monorepo and why does it matter?</h3>
+<p>Vue 3 is split into multiple packages inside one repository, each with a single responsibility. reactivity handles data tracking, runtime-core handles component logic and virtual DOM, compiler-sfc handles .vue files. When you see a bug report, the package name tells you which folder to open. This separation also means you can run tests for just one package without touching the others.</p>
+<h3>How does the reactivity system work?</h3>
+<p>When you call ref() or reactive(), Vue wraps your data and attaches an effect - a function that knows it depends on that data. When the data changes, the effect is queued. Vue batches those queued effects and processes them together in the next render cycle, calling the patch algorithm to update only the parts of the DOM that changed. The one-liner: Mutation -&gt; effect queues -&gt; render batches -&gt; patch executes.</p>
+<h3>What is a virtual node (vnode) and what does the patch algorithm do?</h3>
+<p>A virtual node is a plain JavaScript object that describes a piece of the UI - its tag, props, and children - without touching the real DOM. The patch algorithm compares the old vnode tree to the new one, finds the differences, and applies only those changes to the real DOM. This is faster than re-rendering everything from scratch. runtime-core/src/vnode.ts defines the node structure; renderer.ts contains the patch logic.</p>
+<h3>How do you find a good first issue?</h3>
+<p>On the Vue 3 GitHub repository, filter issues by the label good first issue for beginner-safe work, or combine type: bug with p3-minor-bug for low-risk bugs with limited blast radius. Prefer issues in compiler-sfc or runtime-core because those packages have the most contributor activity and the team reviews PRs there quickly. Pick an issue you can understand fully within 30 minutes - if you cannot, move to the next one.</p>
+<h3>What is the correct commit message format?</h3>
+<p>Vue 3 uses Conventional Commits: type(scope): short description (fix #issueNumber). The type is fix for bug fixes, feat for features, chore for tooling, docs for documentation. The scope is the package name - reactivity, compiler-sfc, runtime-core, and so on. Example: fix(compiler-sfc): handle empty script block (fix #12345). This format is not optional - the CI pipeline and changelog generator depend on it.</p>
+<h3>What is the test-first fix flow?</h3>
+<p>Start by running the failing test to see the error. Read the test to understand what behavior is expected. Find the source code that produces the wrong behavior. Write the smallest possible fix. Run the test again to confirm it passes. Then run the full package test suite (pnpm test-unit &lt;package&gt;) and the TypeScript check (pnpm check) to confirm you have not broken anything else. Do not write the fix before you understand the test.</p>
+<h3>What should you not do in a first PR?</h3>
+<p>Do not refactor unrelated code, change files outside the affected package, add features that were not requested, or optimize code that is not part of the bug. Reviewers will ask you to revert unrelated changes, which slows the review cycle and signals inexperience. One bug, one fix, one test - that is the formula for a fast first merge.</p>
+<div class="callout"><p>The most important idea: find the failing test first, understand it, then fix the code. The test tells you what correct behavior looks like.</p><p>Common misconception: you need to understand all of Vue 3 before contributing. You do not. You need to understand one issue, one package, one fix.</p></div>
+<h2>Principle 3 - Use Different Media</h2>
+<p>Here are the same core ideas in different forms. Multiple angles on the same concept help it stick.</p>
+<div class="callout"><strong>One-liner:</strong> Vue 3 contribution = find failing test in one package, fix minimum code, confirm test passes, commit with conventional format, open PR to main.</div>
+<h3>Diagram</h3><pre class="diagram">REACTIVITY CHAIN
+
+  ref() / reactive()
+       |
+       v
+  effect() tracks dependency
+       |
+  Data mutates
+       |
+       v
+  Effect queued (scheduler)
+       |
+       v
+  Render batch flushes
+       |
+       v
+  patch() diffs old/new vnode
+       |
+       v
+  Real DOM updated (minimal)</pre>
+<h3>Analogy</h3><p>Think of the Vue 3 monorepo like a restaurant kitchen. The compiler-sfc is the front-of-house - it receives orders (.vue files) and converts them into instructions. runtime-core is the head chef - it plans what needs cooking (virtual DOM diffing). runtime-dom is the line cook - it actually handles the physical work (real DOM). reactivity is the ingredient tracker - it knows exactly which dish uses which ingredient and alerts the kitchen the moment something runs out. You do not need to know the whole kitchen to fix one station.</p>
+<h3>Comparison Table</h3>
+<table><thead><tr><th>Approach</th><th>First PR odds</th><th>Review speed</th><th>Risk</th></tr></thead><tbody><tr><td>Fix bug with failing test</td><td>High</td><td>Fast</td><td>Low</td></tr>
+<tr><td>Add test for untested edge case</td><td>High</td><td>Fast</td><td>Low</td></tr>
+<tr><td>Improve TypeScript types</td><td>Medium</td><td>Medium</td><td>Low</td></tr>
+<tr><td>Fix compiler edge case</td><td>Medium</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>Refactor or optimize code</td><td>Low</td><td>Slow</td><td>High</td></tr>
+<tr><td>Add new feature</td><td>Low</td><td>Slow</td><td>High</td></tr></tbody></table>
+<div class="callout"><p>Bug + failing test + minimal fix = the fastest path to a merged first PR.</p></div>
+<h2>Principle 4 - Short Lessons</h2>
+<p>Five short lessons that package everything above into self-contained chunks. Each can be read in two minutes.</p>
+<h3>Lesson 1 - The Monorepo Map</h3>
+<p>Vue 3 lives in a single repository containing six main packages. Each package has one job. When a bug report arrives, the package name in the issue title tells you exactly which folder to open. You never need to read all six packages to fix one bug - only the one the issue belongs to.</p>
+<h3>Lesson 2 - The Reactivity Chain</h3>
+<p>Reactivity is the heart of Vue 3. When you wrap data with ref() or reactive(), Vue begins tracking who reads that data. When the data changes, Vue queues a re-render. It batches all pending changes together, then runs the patch algorithm once to update only the changed parts of the real DOM. Understanding this chain helps you reason about why a component re-renders when it should not - or does not re-render when it should.</p>
+<h3>Lesson 3 - Finding Your First Issue</h3>
+<p>Go to the Vue 3 GitHub issues page and filter by good first issue. If nothing suits you, combine type: bug with p3-minor-bug for small, isolated bugs. Focus on compiler-sfc and runtime-core - those two packages attract the most contributors and get the fastest review turnaround. Pick an issue you can read and understand in 30 minutes. If you cannot, skip it and try the next.</p>
+<h3>Lesson 4 - The Test-First Fix Flow</h3>
+<p>Every fix follows the same order: run the failing test, read it, understand expected behavior, find the broken code, write the smallest fix, re-run the test. This sequence matters. Fixing code before understanding the test leads to fixes that pass by accident and break on edge cases. The test is your specification - treat it as the source of truth.</p>
+<h3>Lesson 5 - The PR Cycle</h3>
+<p>Branch from main with a descriptive name (fix/issue-12345). Make your fix. Run pnpm test-unit &lt;package&gt; and pnpm check. Commit using the Conventional Commits format. Open a PR targeting main, explain the fix in two to three sentences, and link the issue number. Reviewers may ask for changes - respond quickly, push a new commit, and wait for re-review. Most first PRs take one to two review rounds before merging.</p>
+<div class="callout"><p>Five lessons, one through-line: focus narrows everything. One package, one issue, one test, one fix.</p></div>
+<div class="page-break"></div>
+<h1>Step 2 - Automaticity</h1>
+<p>Understanding the material is the beginning, not the end. Without active retrieval practice, what you read tonight will fade by morning. These four practices convert understanding into reliable memory.</p>
+<h2>Principle 5 - Test Yourself</h2>
+<p>Answer each question from memory before checking the answer key. That struggle is the learning - it is not a test of what you already know, it is the act of building the memory.</p>
+<h3>Quiz A - Core Concepts</h3>
+<ol class="quiz"><li>Name the six main packages in the Vue 3 monorepo and the job of each.</li><li>Which two packages are recommended for a first contribution, and why?</li><li>Write out the reactivity chain from a data mutation to a real DOM update in four steps.</li><li>What does the patch algorithm compare, and what is its output?</li><li>What GitHub labels should you filter by when looking for a first issue?</li><li>Write the correct commit message format for fixing issue #9876 in the compiler-sfc package.</li><li>What are the five steps of the test-first fix flow, in order?</li><li>Name three things you should never do in a first PR.</li><li>Which two commands verify your fix before committing?</li><li>What branch should your fix branch from, and what should you name it?</li></ol>
+<div class="callout answer-key"><strong>Answer Key</strong><ol><li>reactivity (ref/reactive/effect), runtime-core (component lifecycle, vdom, patch), runtime-dom (browser DOM ops), compiler-core (template parsing, AST), compiler-sfc (.vue file handling), vue (main entry/full build).</li><li>compiler-sfc and runtime-core - they have the highest issue volume and fastest review turnaround.</li><li>Data mutates -&gt; effect queued by scheduler -&gt; render batch flushes -&gt; patch() diffs vnodes -&gt; real DOM updated.</li><li>The patch algorithm compares the old vnode tree to the new vnode tree. Its output is the minimal set of real DOM operations needed to make them match.</li><li>good first issue (safest) or type: bug combined with p3-minor-bug (small isolated bugs).</li><li>fix(compiler-sfc): short description of fix (fix #9876)</li><li>Run failing test -&gt; read test to understand expected behavior -&gt; find broken code -&gt; write minimal fix -&gt; re-run test to confirm pass.</li><li>Do not: refactor unrelated code, change files outside the affected package, add unrequested features.</li><li>pnpm test-unit &lt;package&gt; and pnpm check (TypeScript type check).</li><li>Branch from main. Name it fix/issue-&lt;number&gt;, e.g. fix/issue-12345.</li></ol></div>
+<h3>Flashcards</h3>
+<table class="flashcards"><thead><tr><th>Front (Prompt)</th><th>Back (Answer)</th></tr></thead><tbody>
+<tr><td><strong>What does the reactivity package own?</strong></td><td>ref(), reactive(), computed(), effect() - the data tracking and change detection layer.</td></tr><tr><td><strong>What does runtime-core own?</strong></td><td>Component lifecycle, virtual DOM structure (vnode.ts), and the patch algorithm (renderer.ts).</td></tr><tr><td><strong>What does compiler-sfc own?</strong></td><td>Handling of .vue single-file components - parsing the template, script, and style blocks.</td></tr><tr><td><strong>What is a virtual node (vnode)?</strong></td><td>A plain JS object describing a UI element without touching the real DOM.</td></tr><tr><td><strong>What is the reactivity chain one-liner?</strong></td><td>Mutation -&gt; effect queues -&gt; render batches -&gt; patch executes.</td></tr><tr><td><strong>What GitHub labels find safe first issues?</strong></td><td>good first issue, or type: bug + p3-minor-bug.</td></tr><tr><td><strong>What is the correct commit format?</strong></td><td>type(scope): short description (fix #issueNumber) - e.g. fix(compiler-sfc): handle empty script (fix #123).</td></tr><tr><td><strong>What are the two verification commands before committing?</strong></td><td>pnpm test-unit &lt;package&gt; runs package tests. pnpm check runs TypeScript type check.</td></tr><tr><td><strong>What branch do you target for PRs?</strong></td><td>main (not minor).</td></tr><tr><td><strong>What is the test-first fix flow?</strong></td><td>Run failing test -&gt; read test -&gt; understand expected behavior -&gt; find broken code -&gt; minimal fix -&gt; re-run test.</td></tr><tr><td><strong>Name three things NOT to do in a first PR.</strong></td><td>Refactor unrelated code, change files outside the affected package, add unrequested features.</td></tr><tr><td><strong>Which two packages have the most contributor activity?</strong></td><td>compiler-sfc and runtime-core.</td></tr>
+</tbody></table>
+<h2>Principle 6 - Wait to Review (Spaced Repetition)</h2>
+<p>Your brain consolidates memory during sleep and in the gaps between study sessions. Reviewing at expanding intervals - a little today, a little tomorrow, then again in three days - is far more effective than reading the same material repeatedly in one sitting.</p>
+<table><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Tonight (before sleep)</td><td>Read Lessons 1-5. Complete Quiz A without looking at answers. Check answers.</td></tr><tr><td>Tomorrow morning</td><td>Flip through all 12 flashcards. Mark any you hesitated on.</td></tr><tr><td>Day 2</td><td>Redo only the flashcards you hesitated on. Take Quiz B (interleaved).</td></tr><tr><td>Day 4</td><td>Cold self-test: write the reactivity chain and package map from memory. Check against packet.</td></tr><tr><td>Day 7</td><td>Full Quiz A again from memory. Review any wrong answers.</td></tr><tr><td>Day 14</td><td>Full flashcard deck, both quizzes. Aim for zero hesitation.</td></tr><tr><td>Day 30</td><td>Cold self-test on whole packet. If you can explain it to someone, you own it.</td></tr>
+</tbody></table>
+<div class="callout"><p>Why spacing works: each review forces your brain to reconstruct the memory rather than passively re-read it. That reconstruction strengthens the neural pathway. The gaps are not wasted time - they are where consolidation happens.</p></div>
+<h2>Principle 7 - Mix It Up (Interleaving)</h2>
+<p>This quiz jumps between topics, definitions, procedures, and applications deliberately. Unlike Quiz A, it does not follow the order the material was taught. That forces you to select the right idea rather than just recall the next item in a sequence - a harder and more durable form of practice.</p>
+<h3>Quiz B - Interleaved Mix</h3>
+<ol class="quiz"><li>You receive a bug report mentioning a .vue file fails to parse an empty script block. Which package do you open first?</li><li>What is the correct commit message for fixing issue #4422 in the runtime-core package?</li><li>Describe the difference between a vnode and a real DOM node.</li><li>You run pnpm test-unit reactivity and three tests fail. What is your next action?</li><li>Why should you not refactor unrelated code in a bug-fix PR?</li><li>A colleague asks: how does Vue know to re-render a component when a ref() value changes? Give the four-step answer.</li><li>Which label combination finds low-risk bugs that are not specifically flagged as beginner-friendly?</li><li>You have fixed the bug and the test passes. What two commands do you run before committing?</li><li>Where do you find usage examples for a Vue 3 internal API when the documentation is unclear?</li><li>It is your third day back. You want to review the material efficiently. According to the spaced schedule, what should you do today (Day 2)?</li></ol>
+<div class="callout answer-key"><strong>Answer Key</strong><ol><li>compiler-sfc - it owns .vue single-file component parsing.</li><li>fix(runtime-core): short description of fix (fix #4422)</li><li>A vnode is a plain JS object describing what to render - no browser APIs involved. A real DOM node is a live browser object with event listeners and layout. The patch algorithm translates vnode trees into minimal real DOM operations.</li><li>Read each failing test carefully to understand what behavior is expected, then trace the source code to find what changed.</li><li>Reviewers will ask you to remove unrelated changes. It slows the review cycle and signals a lack of focus. Keep PRs minimal: one bug, one fix.</li><li>ref() wraps data and registers an effect (tracker). When the ref value is set, the effect is queued by the scheduler. The scheduler batches effects and flushes them, calling patch() to diff the old and new vnode trees. Only the changed DOM nodes are updated.</li><li>type: bug combined with p3-minor-bug.</li><li>pnpm test-unit &lt;package&gt; to run the package test suite. pnpm check to run the TypeScript type check.</li><li>Look in the package test files (packages/*/tests/) - they show exactly how the API is called and what it should return.</li><li>Redo only the flashcards you hesitated on during the morning session, then take Quiz B (this quiz).</li></ol></div>
+<h2>Principle 8 - Don't Stop (Overlearning)</h2>
+<p>Most people stop studying the moment they first get an answer right. That is the wrong stopping point. The first correct answer means you can recall something under ideal conditions - fresh, just reviewed, no pressure. Overlearning means continuing past that point until recall is fast, automatic, and robust under pressure.</p>
+<table><thead><tr><th>Stage</th><th>Feels like</th><th>What to do</th></tr></thead><tbody>
+<tr><td>First correct</td><td>Slow, effortful, uncertain</td><td>Keep going. One right answer is not mastery.</td></tr><tr><td>Comfortable</td><td>You can answer without much hesitation</td><td>Do two more full flashcard rounds. Take Quiz B again cold.</td></tr><tr><td>Automatic</td><td>Answers come immediately with no effort</td><td>Space out reviews (Day 7, Day 14, Day 30). Teach it to someone.</td></tr>
+</tbody></table>
+<h3>Your overlearning plan</h3>
+<ul><li>Run the flashcard deck until you get three consecutive flawless rounds with no hesitation.</li><li>Take Quiz A cold (no notes) at Day 7 and Day 14. Score yourself honestly.</li><li>At Day 30, write the reactivity chain and package map from memory before opening the packet.</li><li>Explain the Vue 3 contribution workflow out loud to a colleague or into a voice note - the act of teaching exposes every gap.</li><li>Each time you submit a PR, try to predict the reviewer feedback before it arrives. That forces you to apply the knowledge under realistic conditions.</li></ul>
+<div class="callout"><p>Knowledge becomes permanent through practice after first success, not before it.</p><p>Step 1 built your mental model. Step 2 makes it automatic. Both are required.</p></div>
+<div class="page-break"></div>
+<h2>Appendix - Glossary</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>monorepo</strong></td><td>A single repository containing multiple related packages, each with its own scope and tests.</td></tr><tr><td><strong>ref()</strong></td><td>Vue 3 function that wraps a primitive value in a reactive container, triggering re-renders on change.</td></tr><tr><td><strong>reactive()</strong></td><td>Vue 3 function that makes a plain object deeply reactive using a JavaScript Proxy.</td></tr><tr><td><strong>effect()</strong></td><td>A function that runs automatically when its reactive dependencies change.</td></tr><tr><td><strong>vnode</strong></td><td>Virtual node - a plain JS object describing a UI element without touching the real DOM.</td></tr><tr><td><strong>patch algorithm</strong></td><td>The function in renderer.ts that compares old and new vnode trees and applies minimal real DOM changes.</td></tr><tr><td><strong>compiler-sfc</strong></td><td>The Vue 3 package that parses and transforms .vue single-file components.</td></tr><tr><td><strong>Conventional Commits</strong></td><td>A commit message standard using type(scope): description format that drives changelogs and CI.</td></tr><tr><td><strong>p3-minor-bug</strong></td><td>A GitHub label in Vue 3 for low-priority, low-risk bugs - ideal targets for first contributions.</td></tr><tr><td><strong>pnpm test-unit</strong></td><td>The command to run unit tests for one or all packages in the Vue 3 monorepo.</td></tr><tr><td><strong>pnpm check</strong></td><td>The command to run the TypeScript type checker across the Vue 3 codebase.</td></tr><tr><td><strong>spaced repetition</strong></td><td>A study technique that reviews material at expanding time intervals to maximize long-term retention.</td></tr>
+</tbody></table>
+</body>
+</html>
