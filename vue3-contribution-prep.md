@@ -1,4 +1,5 @@
 # Contributing to Vue 3
+
 **Tomorrow's Contribution Prep - A Structured Study Packet**
 *Built with an 8-principle learning method | 31 May 2026*
 
@@ -11,6 +12,7 @@ This packet prepares you to contribute to the Vue 3 open-source repository on yo
 Work through Step 1 tonight to build your mental model. Use Step 2 tomorrow morning and in the days that follow to lock in what you have learned. The flashcards and quizzes are designed for quick self-testing - five minutes before you open GitHub is enough.
 
 > **The 8 Principles**
+>
 > 1. Map of the system
 > 2. Clear, simple explanations
 > 3. Use different media
@@ -34,27 +36,33 @@ Vue 3 is a monorepo. Each sub-package has one job. Knowing which package owns wh
 
 ### Vue 3 Package Map
 
-| Package | Owns | Why it matters to contributors |
-|---|---|---|
-| `reactivity` | ref(), reactive(), computed(), effect() | Most bug reports touch this layer |
-| `runtime-core` | Component lifecycle, virtual DOM, patch algorithm | Core rendering logic; vnode.ts and renderer.ts live here |
-| `runtime-dom` | Browser-specific DOM operations | Handles real DOM patches; platform layer |
-| `compiler-core` | Template parsing and AST transforms | Turns template strings into render functions |
-| `compiler-sfc` | .vue single-file component handling | Highest issue volume; good for first PRs |
-| `vue` | Main entry point, full build | Rarely changed directly; ties everything together |
+
+| Package         | Owns                                              | Why it matters to contributors                           |
+| --------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| `reactivity`    | ref(), reactive(), computed(), effect()           | Most bug reports touch this layer                        |
+| `runtime-core`  | Component lifecycle, virtual DOM, patch algorithm | Core rendering logic; vnode.ts and renderer.ts live here |
+| `runtime-dom`   | Browser-specific DOM operations                   | Handles real DOM patches; platform layer                 |
+| `compiler-core` | Template parsing and AST transforms               | Turns template strings into render functions             |
+| `compiler-sfc`  | .vue single-file component handling               | Highest issue volume; good for first PRs                 |
+| `vue`           | Main entry point, full build                      | Rarely changed directly; ties everything together        |
+
 
 ### Contribution Workflow
 
-| Stage | Action | Command or location |
-|---|---|---|
-| 1. Setup | Install dependencies and verify toolchain | `pnpm i`, `pnpm test-unit` |
-| 2. Find issue | Search labels on GitHub | `good first issue`, `type: bug` + `p3-minor-bug` |
-| 3. Branch | Create fix branch from main | `git checkout -b fix/issue-12345` |
-| 4. Understand | Read failing test to learn expected behavior | `packages/*/tests/` |
-| 5. Fix | Edit minimal source code | `packages/*/src/*.ts` |
-| 6. Verify | Run tests and TypeScript check | `pnpm test-unit <pkg>`, `pnpm check` |
-| 7. Commit | Commit with conventional format | `fix(scope): description (fix #12345)` |
-| 8. PR | Open pull request on GitHub | target main branch, include test |
+l
+
+
+| Stage         | Action                                       | Command or ocation                               |
+| ------------- | -------------------------------------------- | ------------------------------------------------ |
+| 1. Setup      | Install dependencies and verify toolchain    | `pnpm i`, `pnpm test-unit`                       |
+| 2. Find issue | Search labels on GitHub                      | `good first issue`, `type: bug` + `p3-minor-bug` |
+| 3. Branch     | Create fix branch from main                  | `git checkout -b fix/issue-12345`                |
+| 4. Understand | Read failing test to learn expected behavior | `packages/*/tests/`                              |
+| 5. Fix        | Edit minimal source code                     | `packages/*/src/*.ts`                            |
+| 6. Verify     | Run tests and TypeScript check               | `pnpm test-unit <pkg>`, `pnpm check`             |
+| 7. Commit     | Commit with conventional format              | `fix(scope): description (fix #12345)`           |
+| 8. PR         | Open pull request on GitHub                  | target main branch, include test                 |
+
 
 > **Takeaway**
 > compiler-sfc and runtime-core have the most activity - they are your best starting ground.
@@ -138,14 +146,16 @@ Think of the Vue 3 monorepo like a restaurant kitchen. The compiler-sfc is the f
 
 ### Comparison Table
 
-| Approach | First PR odds | Review speed | Risk |
-|---|---|---|---|
-| Fix bug with failing test | High | Fast | Low |
-| Add test for untested edge case | High | Fast | Low |
-| Improve TypeScript types | Medium | Medium | Low |
-| Fix compiler edge case | Medium | Medium | Medium |
-| Refactor or optimize code | Low | Slow | High |
-| Add new feature | Low | Slow | High |
+
+| Approach                        | First PR odds | Review speed | Risk   |
+| ------------------------------- | ------------- | ------------ | ------ |
+| Fix bug with failing test       | High          | Fast         | Low    |
+| Add test for untested edge case | High          | Fast         | Low    |
+| Improve TypeScript types        | Medium        | Medium       | Low    |
+| Fix compiler edge case          | Medium        | Medium       | Medium |
+| Refactor or optimize code       | Low           | Slow         | High   |
+| Add new feature                 | Low           | Slow         | High   |
+
 
 > **Takeaway:** Bug + failing test + minimal fix = the fastest path to a merged first PR.
 
@@ -202,8 +212,7 @@ Answer each question from memory before checking the answer key. That struggle i
 9. Which two commands verify your fix before committing?
 10. What branch should your fix branch from, and what should you name it?
 
-<details>
-<summary><strong>Answer Key (click to reveal)</strong></summary>
+**Answer Key (click to reveal)**
 
 1. reactivity (ref/reactive/effect), runtime-core (component lifecycle, vdom, patch), runtime-dom (browser DOM ops), compiler-core (template parsing, AST), compiler-sfc (.vue file handling), vue (main entry/full build).
 2. compiler-sfc and runtime-core - they have the highest issue volume and fastest review turnaround.
@@ -216,24 +225,26 @@ Answer each question from memory before checking the answer key. That struggle i
 9. `pnpm test-unit <package>` and `pnpm check` (TypeScript type check).
 10. Branch from main. Name it `fix/issue-<number>`, e.g. `fix/issue-12345`.
 
-</details>
+
 
 ### Flashcards
 
-| Front (Prompt) | Back (Answer) |
-|---|---|
-| What does the reactivity package own? | ref(), reactive(), computed(), effect() - the data tracking and change detection layer. |
-| What does runtime-core own? | Component lifecycle, virtual DOM structure (vnode.ts), and the patch algorithm (renderer.ts). |
-| What does compiler-sfc own? | Handling of .vue single-file components - parsing the template, script, and style blocks. |
-| What is a virtual node (vnode)? | A plain JS object describing a UI element without touching the real DOM. |
-| What is the reactivity chain one-liner? | Mutation -> effect queues -> render batches -> patch executes. |
-| What GitHub labels find safe first issues? | `good first issue`, or `type: bug` + `p3-minor-bug`. |
-| What is the correct commit format? | `type(scope): short description (fix #issueNumber)` - e.g. `fix(compiler-sfc): handle empty script (fix #123)`. |
-| What are the two verification commands before committing? | `pnpm test-unit <package>` runs package tests. `pnpm check` runs TypeScript type check. |
-| What branch do you target for PRs? | main (not minor). |
-| What is the test-first fix flow? | Run failing test -> read test -> understand expected behavior -> find broken code -> minimal fix -> re-run test. |
-| Name three things NOT to do in a first PR. | Refactor unrelated code, change files outside the affected package, add unrequested features. |
-| Which two packages have the most contributor activity? | compiler-sfc and runtime-core. |
+
+| Front (Prompt)                                            | Back (Answer)                                                                                                    |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| What does the reactivity package own?                     | ref(), reactive(), computed(), effect() - the data tracking and change detection layer.                          |
+| What does runtime-core own?                               | Component lifecycle, virtual DOM structure (vnode.ts), and the patch algorithm (renderer.ts).                    |
+| What does compiler-sfc own?                               | Handling of .vue single-file components - parsing the template, script, and style blocks.                        |
+| What is a virtual node (vnode)?                           | A plain JS object describing a UI element without touching the real DOM.                                         |
+| What is the reactivity chain one-liner?                   | Mutation -> effect queues -> render batches -> patch executes.                                                   |
+| What GitHub labels find safe first issues?                | `good first issue`, or `type: bug` + `p3-minor-bug`.                                                             |
+| What is the correct commit format?                        | `type(scope): short description (fix #issueNumber)` - e.g. `fix(compiler-sfc): handle empty script (fix #123)`.  |
+| What are the two verification commands before committing? | `pnpm test-unit <package>` runs package tests. `pnpm check` runs TypeScript type check.                          |
+| What branch do you target for PRs?                        | main (not minor).                                                                                                |
+| What is the test-first fix flow?                          | Run failing test -> read test -> understand expected behavior -> find broken code -> minimal fix -> re-run test. |
+| Name three things NOT to do in a first PR.                | Refactor unrelated code, change files outside the affected package, add unrequested features.                    |
+| Which two packages have the most contributor activity?    | compiler-sfc and runtime-core.                                                                                   |
+
 
 ---
 
@@ -241,15 +252,17 @@ Answer each question from memory before checking the answer key. That struggle i
 
 Your brain consolidates memory during sleep and in the gaps between study sessions. Reviewing at expanding intervals - a little today, a little tomorrow, then again in three days - is far more effective than reading the same material repeatedly in one sitting.
 
-| When | What to do |
-|---|---|
-| Tonight (before sleep) | Read Lessons 1-5. Complete Quiz A without looking at answers. Check answers. |
-| Tomorrow morning | Flip through all 12 flashcards. Mark any you hesitated on. |
-| Day 2 | Redo only the flashcards you hesitated on. Take Quiz B (interleaved). |
-| Day 4 | Cold self-test: write the reactivity chain and package map from memory. Check against packet. |
-| Day 7 | Full Quiz A again from memory. Review any wrong answers. |
-| Day 14 | Full flashcard deck, both quizzes. Aim for zero hesitation. |
-| Day 30 | Cold self-test on whole packet. If you can explain it to someone, you own it. |
+
+| When                   | What to do                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| Tonight (before sleep) | Read Lessons 1-5. Complete Quiz A without looking at answers. Check answers.                  |
+| Tomorrow morning       | Flip through all 12 flashcards. Mark any you hesitated on.                                    |
+| Day 2                  | Redo only the flashcards you hesitated on. Take Quiz B (interleaved).                         |
+| Day 4                  | Cold self-test: write the reactivity chain and package map from memory. Check against packet. |
+| Day 7                  | Full Quiz A again from memory. Review any wrong answers.                                      |
+| Day 14                 | Full flashcard deck, both quizzes. Aim for zero hesitation.                                   |
+| Day 30                 | Cold self-test on whole packet. If you can explain it to someone, you own it.                 |
+
 
 > **Why spacing works:** Each review forces your brain to reconstruct the memory rather than passively re-read it. That reconstruction strengthens the neural pathway. The gaps are not wasted time - they are where consolidation happens.
 
@@ -272,8 +285,7 @@ This quiz jumps between topics, definitions, procedures, and applications delibe
 9. Where do you find usage examples for a Vue 3 internal API when the documentation is unclear?
 10. It is your third day back. You want to review the material efficiently. According to the spaced schedule, what should you do today (Day 2)?
 
-<details>
-<summary><strong>Answer Key (click to reveal)</strong></summary>
+**Answer Key (click to reveal)**
 
 1. compiler-sfc - it owns .vue single-file component parsing.
 2. `fix(runtime-core): short description of fix (fix #4422)`
@@ -286,7 +298,7 @@ This quiz jumps between topics, definitions, procedures, and applications delibe
 9. Look in the package test files (`packages/*/tests/`) - they show exactly how the API is called and what it should return.
 10. Redo only the flashcards you hesitated on during the morning session, then take Quiz B (this quiz).
 
-</details>
+
 
 ---
 
@@ -294,11 +306,13 @@ This quiz jumps between topics, definitions, procedures, and applications delibe
 
 Most people stop studying the moment they first get an answer right. That is the wrong stopping point. The first correct answer means you can recall something under ideal conditions - fresh, just reviewed, no pressure. Overlearning means continuing past that point until recall is fast, automatic, and robust under pressure.
 
-| Stage | Feels like | What to do |
-|---|---|---|
-| First correct | Slow, effortful, uncertain | Keep going. One right answer is not mastery. |
-| Comfortable | You can answer without much hesitation | Do two more full flashcard rounds. Take Quiz B again cold. |
-| Automatic | Answers come immediately with no effort | Space out reviews (Day 7, Day 14, Day 30). Teach it to someone. |
+
+| Stage         | Feels like                              | What to do                                                      |
+| ------------- | --------------------------------------- | --------------------------------------------------------------- |
+| First correct | Slow, effortful, uncertain              | Keep going. One right answer is not mastery.                    |
+| Comfortable   | You can answer without much hesitation  | Do two more full flashcard rounds. Take Quiz B again cold.      |
+| Automatic     | Answers come immediately with no effort | Space out reviews (Day 7, Day 14, Day 30). Teach it to someone. |
+
 
 ### Your overlearning plan
 
@@ -316,17 +330,20 @@ Most people stop studying the moment they first get an answer right. That is the
 
 ## Appendix - Glossary
 
-| Term | Meaning |
-|---|---|
-| monorepo | A single repository containing multiple related packages, each with its own scope and tests. |
-| ref() | Vue 3 function that wraps a primitive value in a reactive container, triggering re-renders on change. |
-| reactive() | Vue 3 function that makes a plain object deeply reactive using a JavaScript Proxy. |
-| effect() | A function that runs automatically when its reactive dependencies change. |
-| vnode | Virtual node - a plain JS object describing a UI element without touching the real DOM. |
-| patch algorithm | The function in renderer.ts that compares old and new vnode trees and applies minimal real DOM changes. |
-| compiler-sfc | The Vue 3 package that parses and transforms .vue single-file components. |
-| Conventional Commits | A commit message standard using type(scope): description format that drives changelogs and CI. |
-| p3-minor-bug | A GitHub label in Vue 3 for low-priority, low-risk bugs - ideal targets for first contributions. |
-| pnpm test-unit | The command to run unit tests for one or all packages in the Vue 3 monorepo. |
-| pnpm check | The command to run the TypeScript type checker across the Vue 3 codebase. |
-| spaced repetition | A study technique that reviews material at expanding time intervals to maximize long-term retention. |
+
+| Term                 | Meaning                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| monorepo             | A single repository containing multiple related packages, each with its own scope and tests.            |
+| ref()                | Vue 3 function that wraps a primitive value in a reactive container, triggering re-renders on change.   |
+| reactive()           | Vue 3 function that makes a plain object deeply reactive using a JavaScript Proxy.                      |
+| effect()             | A function that runs automatically when its reactive dependencies change.                               |
+| vnode                | Virtual node - a plain JS object describing a UI element without touching the real DOM.                 |
+| patch algorithm      | The function in renderer.ts that compares old and new vnode trees and applies minimal real DOM changes. |
+| compiler-sfc         | The Vue 3 package that parses and transforms .vue single-file components.                               |
+| Conventional Commits | A commit message standard using type(scope): description format that drives changelogs and CI.          |
+| p3-minor-bug         | A GitHub label in Vue 3 for low-priority, low-risk bugs - ideal targets for first contributions.        |
+| pnpm test-unit       | The command to run unit tests for one or all packages in the Vue 3 monorepo.                            |
+| pnpm check           | The command to run the TypeScript type checker across the Vue 3 codebase.                               |
+| spaced repetition    | A study technique that reviews material at expanding time intervals to maximize long-term retention.    |
+
+
